@@ -41,6 +41,9 @@ function upload {
 }
 
 upload ".config" "$HOME/.config" "$drive/.config" @("--max-size", "10M", "--exclude", ".wrangler/")
+upload "Neovim Undo Files" "$HOME/AppData/Local/nvim-data/undo" "$drive/nvim-data/undo"
+upload "Neovim Shada Files" "$HOME/AppData/Local/nvim-data/shada" "$drive/nvim-data/shada"
+upload "Neovim Grapple Files" "$HOME/AppData/Local/nvim-data/grapple/" "$drive/nvim-data/grapple"
 upload "startup-scripts" "$documents/startup-scripts" "$drive/startup-scripts"
 upload "EqualizerAPO config" "C:/Program Files/EqualizerAPO/config/config.txt" "$drive/equalizerapo/config"
 upload "Curriculo" "$documents/Curriculo/" "$drive/curriculo"
