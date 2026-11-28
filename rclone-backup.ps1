@@ -9,7 +9,6 @@ New-Item -ItemType Directory -Path $log_path -Force | Out-Null
 
 Start-Transcript -Path "$log_path/$log_temp"
 
-$drive = "gdrive:rclone"
 $documents = "D:/Users/Hugo/Documents"
 $options = @(
     "-v"
@@ -35,34 +34,38 @@ function upload {
         [string[]]$AdditionalOptions = @()
     )
 
-    Write-Host "`r`n===$Name==="  -ForegroundColor Green
+    Write-Host "`r`n===$Name===" -ForegroundColor Green
     Write-Host $date
-    rclone copy $Source $Destination $options $AdditionalOptions
+    Write-Host $Source "gdrive:rclone/$Destination" $AdditionalOptions
+    rclone copy $Source "gdrive:rclone/$Destination" $options $AdditionalOptions
 }
 
-upload ".config" "$HOME/.config" "$drive/.config" @("--max-size", "10M", "--exclude", ".wrangler/")
-upload "Neovim Undo Files" "$HOME/AppData/Local/nvim-data/undo" "$drive/nvim-data/undo"
-upload "Neovim Shada Files" "$HOME/AppData/Local/nvim-data/shada" "$drive/nvim-data/shada"
-upload "Neovim Grapple Files" "$HOME/AppData/Local/nvim-data/grapple/" "$drive/nvim-data/grapple"
-upload "startup-scripts" "$documents/startup-scripts" "$drive/startup-scripts"
-upload "EqualizerAPO config" "C:/Program Files/EqualizerAPO/config/config.txt" "$drive/equalizerapo/config"
-upload "Curriculo" "$documents/Curriculo/" "$drive/curriculo"
-upload "Scripts" "$documents/Scripts/" "$drive/scripts"
-upload "AutoHotKey" "$documents/AutoHotKey/" "$drive/autohotkey"
-upload "steam-rom-manager" "$HOME/AppData/Roaming/steam-rom-manager/userData/" "$drive/steam-rom-manager/userdata"
-upload "Kanata" "C:/Aplications/Kanata/holdMotion.kbd" "$drive/kanata"
-upload "Saves:KoeiTecmo" "$documents/System_Documents/KoeiTecmo/" "$drive/saves/koeitecmo"
-upload "Saves:3DS" "D:/Games/!Emulation/3DS/#/.config/sdmc" "$drive/saves/3ds/sdmc"
-upload "Saves:Xenia" "$documents/System_Documents/Xenia" "$drive/saves/xenia/"
-upload "Saves:Tekken 7" "$HOME/AppData/Local/TekkenGame/Saved/SaveGames/TEKKEN7" "$drive/saves/tekken7"
-upload "PowerShell config" "$documents/System_Documents/PowerShell" "$drive/powershell/"
-upload "Mailspring config" "$HOME/AppData/Roaming/Mailspring/config.json" "$drive/mailspring"
-upload "Mailspring keymap" "$HOME/AppData/Roaming/Mailspring/keymap.json" "$drive/mailspring"
-upload "Browser history" "$HOME/AppData/Local/BraveSoftware/Brave-Browser/User Data/Default/History" "$drive/browser/chromium/history"
-upload "Browser history-journal" "$HOME/AppData/Local/BraveSoftware/Brave-Browser/User Data/Default/History-journal" "$drive/browser/chromium/history"
-upload "Browser Bookmarks" "$HOME/AppData/Local/BraveSoftware/Brave-Browser/User Data/Default/Bookmarks" "$drive/browser/chromium/bookmarks"
-upload "Browser Bookmark Merged" "$HOME/AppData/Local/BraveSoftware/Brave-Browser/User Data/Default/BookmarkMergedSurfaceOrdering" "$drive/browser/chromium/bookmarks"
-upload "Onedrive" "D:/OneDrive/" "$drive/onedrive"
+upload ".config" "$HOME/.config" ".config" @("--max-size", "10M", "--exclude", ".wrangler/")
+upload "Neovim Undo Files" "$HOME/AppData/Local/nvim-data/undo" "nvim-data/undo"
+upload "Neovim Shada Files" "$HOME/AppData/Local/nvim-data/shada" "nvim-data/shada"
+upload "Neovim Grapple Files" "$HOME/AppData/Local/nvim-data/grapple/" "nvim-data/grapple"
+upload "startup-scripts" "$documents/startup-scripts" "startup-scripts"
+upload "EqualizerAPO config" "C:/Program Files/EqualizerAPO/config/config.txt" "equalizerapo/config"
+upload "Curriculo" "$documents/Curriculo/" "curriculo"
+upload "Scripts" "$documents/Scripts/" "scripts"
+upload "AutoHotKey" "$documents/AutoHotKey/" "autohotkey"
+upload "steam-rom-manager" "$HOME/AppData/Roaming/steam-rom-manager/userData/" "steam-rom-manager/userdata"
+upload "Kanata" "C:/Aplications/Kanata/holdMotion.kbd" "kanata"
+upload "PowerShell config" "$documents/System_Documents/PowerShell" "powershell/"
+upload "Mailspring config" "$HOME/AppData/Roaming/Mailspring/config.json" "mailspring"
+upload "Mailspring keymap" "$HOME/AppData/Roaming/Mailspring/keymap.json" "mailspring"
+upload "Browser history" "$HOME/AppData/Local/BraveSoftware/Brave-Browser/User Data/Default/History" "browser/chromium/history"
+upload "Browser history-journal" "$HOME/AppData/Local/BraveSoftware/Brave-Browser/User Data/Default/History-journal" "browser/chromium/history"
+upload "Browser Bookmarks" "$HOME/AppData/Local/BraveSoftware/Brave-Browser/User Data/Default/Bookmarks" "browser/chromium/bookmarks"
+upload "Browser Bookmark Merged" "$HOME/AppData/Local/BraveSoftware/Brave-Browser/User Data/Default/BookmarkMergedSurfaceOrdering" "browser/chromium/bookmarks"
+
+upload "Saves:KoeiTecmo" "$documents/System_Documents/KoeiTecmo/" "saves/koeitecmo"
+upload "Saves:3DS" "D:/Games/!Emulation/3DS/#/.config/sdmc" "saves/3ds/sdmc"
+upload "Saves:Xenia" "$documents/System_Documents/Xenia" "saves/xenia/"
+upload "Saves:Tekken 7" "$HOME/AppData/Local/TekkenGame/Saved/SaveGames/TEKKEN7" "saves/tekken7"
+upload "Saves:Clair Obscur: Expedition 33" "$HOME/AppData/Local/Sandfall/Saved" "saves/clairobscur-expedition33"
+
+upload "Onedrive" "D:/OneDrive/" "onedrive"
 
 Stop-Transcript
 Rename-Item "$log_path/$log_temp" "$log_path/$log_name"
